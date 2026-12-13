@@ -1,6 +1,6 @@
 # Spindle
 
-A record player that lives on your Mac desktop. Spindle draws a cosy desk scene behind your windows and icons: a turntable that spins whatever is playing in Spotify or Apple Music, the album cover beside it, a lamp, a pile of the records you've played, and a wall of posters and album covers you can arrange yourself.
+A record player that lives on your Mac (or [Windows](#windows)) desktop. Spindle draws a cosy desk scene behind your windows and icons: a turntable that spins whatever is playing in Spotify or Apple Music, the album cover beside it, a lamp, a pile of the records you've played, and a wall of posters and album covers you can arrange yourself.
 
 ![Spindle on the desktop](readme/desk.png)
 
@@ -66,5 +66,43 @@ open Spindle.app
 | `History.swift` | Play history and the history pile |
 | `Lyrics.swift` | Lyrics lookup and display |
 | `Styles.swift` | Backgrounds and turntable finishes |
+
+## Windows
+
+The `windows/` folder has a separate Windows version with the same scene, menu and features. It runs on Windows 10 (version 2004 or later) and Windows 11.
+
+**Getting it:** open this repo's **Actions** tab on GitHub, pick the latest **Windows build** run and download **Spindle-Windows** from its Artifacts. Unzip it and run `Spindle.exe`; nothing needs installing. (Windows SmartScreen may warn the first time because the app isn't signed: choose *More info → Run anyway*.)
+
+**Using it:** everything lives in the **record icon in the notification area** (by the clock; it may be under the **^** arrow). Right-clicking anywhere on the scene opens the same menu. Hold **Alt** and drag the lamp to resize it.
+
+**Differences from the Mac version:**
+- Now playing works with any player that shows up in Windows' media controls: Spotify, Apple Music, YouTube or Spotify in a browser, and most others.
+- Clicking a record in the history pile **searches for that song** in Spotify (or YouTube Music) instead of playing it straight away, because Windows doesn't let apps ask a player for a particular song.
+- Spindle covers the **main screen** only.
+- If Windows can't put the scene behind the desktop icons, it draws it just above the desktop instead; turn off **Behind Desktop Icons** in the menu to do that on purpose.
+
+**Building it yourself** needs the [.NET 10 SDK](https://dotnet.microsoft.com/download) (it can build on a Mac too):
+
+```bash
+dotnet publish windows/Spindle.csproj -c Release -o out
+```
+
+**How it works:** a C# app (WPF and Windows Forms). The scene is drawn in HTML and CSS (`windows/web/`) inside WebView2, in a window tucked behind the desktop icons. A nearly invisible window above the icons catches clicks only where there's something to click and passes them to the scene. Now playing comes from Windows' media controls, the volume knob uses Windows' Core Audio, and settings, history, the wall and covers live in `%APPDATA%\Spindle`.
+
+To preview the scene without Windows, open `windows/web/index.html` in a browser: it fills in a sample song. Add settings to the address to try them, e.g. `index.html?bg=midnight&deck=black&lamp=globe&cover=stand`.
+
+| File | What's in it |
+| --- | --- |
+| `src/App.cs` | Startup, and wiring the scene to everything else |
+| `src/SceneWindow.cs` | The scene window and putting it behind the icons |
+| `src/ClickLayer.cs` | The click-catching window above the icons |
+| `src/Desktop.cs` | Finding Explorer's desktop windows |
+| `src/Tray.cs` | The notification area icon and menu |
+| `src/NowPlaying.cs` | What's playing, and play/pause/skip/seek |
+| `src/Volume.cs` | The speaker volume |
+| `src/Online.cs` | Lyrics and album cover lookup |
+| `src/Store.cs`, `src/Model.cs` | Settings, wall and history |
+| `web/scene.js` | The scene itself, and its drags and clicks |
+| `web/catalog.js` | Backgrounds, finishes, posters and lamps |
 
 A personal project, inspired by [Vinyl for Mac](https://www.vinylformac.com/).

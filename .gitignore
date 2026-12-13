@@ -5,3 +5,6 @@ Spindle.app/
 
 # Scratch screenshots
 preview*.png
+windows/bin/
+windows/obj/
+windows/web/_preview.html

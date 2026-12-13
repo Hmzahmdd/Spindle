@@ -1,0 +1,28 @@
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Everything is decoration except the things you can click or drag. */
+#scene * { pointer-events: none; }
+#scene [data-hit] { pointer-events: auto; }
+
+.abs { position: absolute; box-sizing: border-box; }
+
+.lyric-in { animation: lyricIn 0.35s ease-out both; }
+@keyframes lyricIn {
+  from { opacity: 0; transform: translateY(var(--rise, 6px)); }
+  to   { opacity: 1; transform: none; }
+}

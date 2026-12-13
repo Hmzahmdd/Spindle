@@ -1,0 +1,24 @@
+# Builds Spindle.exe for Windows whenever the Windows app changes.
+# Download it from the run's page on GitHub: Actions → Windows build → Artifacts.
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build
+        run: dotnet publish windows/Spindle.csproj -c Release -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Spindle-Windows
+          path: out/Spindle.exe
