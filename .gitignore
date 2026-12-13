@@ -1,0 +1,4 @@
+.build/
+Spindle.app/
+.swiftpm/
+.DS_Store
