@@ -2,3 +2,6 @@
 Spindle.app/
 .swiftpm/
 .DS_Store
+
+# Scratch screenshots
+preview*.png
