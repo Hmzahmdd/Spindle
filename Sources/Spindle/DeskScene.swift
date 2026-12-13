@@ -56,9 +56,12 @@ struct DeskScene: View {
 
             // Lamp cord running off to the right
             Path { p in
-                p.move(to: CGPoint(x: lampX + lampH * lamp.cordOffset, y: lampBase - lampH * 0.01))
-                p.addQuadCurve(to: CGPoint(x: w + 10, y: deskY + h * 0.02),
-                               control: CGPoint(x: (lampX + w) / 2 + w * 0.03, y: lampBase + h * 0.03))
+                // The cord leaves by whichever side of the screen is nearer
+                let side: CGFloat = lampX < w / 2 ? -1 : 1
+                let edge = side < 0 ? -10 : w + 10
+                p.move(to: CGPoint(x: lampX + side * lampH * lamp.cordOffset, y: lampBase - lampH * 0.01))
+                p.addQuadCurve(to: CGPoint(x: edge, y: deskY + h * 0.02),
+                               control: CGPoint(x: (lampX + edge) / 2 + side * w * 0.03, y: lampBase + h * 0.03))
             }
             .stroke(Color.black.opacity(0.7), lineWidth: max(2, h * 0.003))
             .visualOnly()
